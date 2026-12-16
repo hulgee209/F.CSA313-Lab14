@@ -129,3 +129,34 @@ AI-д (шинэ агент) docstring-гүй, зөвхөн кодыг өгч [te
 эсэхийг шалгаарай" гэж сэрэмжлүүлсэн ч тестэд оруулсангүй). AI-ийн үнэн гэж үзэх зүйл бүхэлдээ оролтоос хамаарна —
 спецификаци өгвөл 9 алдааг илрүүлсэн, зөвхөн код өгвөл 0. Засварын дараа эдгээр тест унаж байгаа нь (`TypeError`→`AttributeError` гэх мэт
 хэрэгжүүлэлтийн нарийн ширийнийг ч бэхжүүлсэн) "кодоос бичсэн тест" нь regression-ыг биш, хуучин алдааг хамгаалдагийг харуулна.
+
+---
+
+## Ажил 3 — Self-healing ба семантик локатор
+
+Тестүүд: [tests_pw/login.spec.ts](tests_pw/login.spec.ts) (id локатор — starter; AI засварласан ба семантик — өөрөө нэмсэн).
+
+| Байдал | Команд | Үр дүн |
+|---|---|---|
+| v1, `#loginBtn` | `npx playwright test` | [pw-v1.txt](results/pw-v1.txt) — **1 passed** |
+| v2, `#loginBtn` | `DEMO=demo-v2.html npx playwright test` | [pw-v2-broken.txt](results/pw-v2-broken.txt) — **1 failed**, `TimeoutError: locator.click: Timeout 10000ms exceeded.` (`waiting for locator('#loginBtn')`) |
+| v2, AI засвар | `DEMO=demo-v2.html npx playwright test -g "AI засварласан"` | [pw-v2-healed.txt](results/pw-v2-healed.txt) — **1 passed** |
+| v1, семантик | `npx playwright test -g семантик` | [pw-semantic-v1.txt](results/pw-semantic-v1.txt) — **1 passed** |
+| v2, семантик | `DEMO=demo-v2.html npx playwright test -g семантик` | [pw-semantic-v2.txt](results/pw-semantic-v2.txt) — **1 passed** |
+| v1, AI засвар (нэмэлт) | `npx playwright test -g "AI засварласан"` | [pw-healed-v1.txt](results/pw-healed-v1.txt) — **1 passed** |
+
+- **AI хийсэн** ([prompts/ajil3.md](prompts/ajil3.md), AI-2 Haiku): v2-ын DOM-ыг өгөхөд 5 нэр дэвшигч, итгэлцлийн оноотой гаргасан —
+  `getByRole('button', { name: 'Нэвтрэх', exact: true })` 92%, `form.auth-form button[type="submit"]` 80%, `button:has-text("Нэвтрэх")` 85%,
+  `button.btn-primary` 50%, `#loginBtn` 0%. №1-ийг сонгосон. Оноо нь өөрийнх нь хэлснээр "статистикт суурилаагүй" — эрэмбэ нь ч
+  зөрчилтэй (80% < 85% боловч №2-ыг нөөц гэж зөвлөсөн).
+- **Өөрөө хийсэн:** AI-ийн сонголтыг хэвээр нь тест болгож, v1 ба v2 хоёуланд ажиллуулсан; семантик тест нэмсэн.
+
+**Харьцуулалт.** Self-healing нь тест эвдэрсний *дараа* DOM-ыг AI-д өгч шинэ локатор хайлгадаг "эмчилгээ" — энэ удаад AI
+нь эцэст нь семантик `getByRole` локаторыг өөрөө санал болгосон тул засвар нь v1, v2 хоёуланд ногоон болсон. Гэвч AI-ийн
+бусад нэр дэвшигч (`form.auth-form ...`, `button.btn-primary`) нь v2-ын class/бүтцэд уягдсан тул дараагийн дизайн
+өөрчлөлтөд дахин эвдэрнэ; эвдрэл бүрт AI-аас асууж, саналыг нь хянах шаардлагатай хэвээр. Семантик локатор нь
+хэрэглэгчийн харж буй зүйлд (role + харагдах нэр) тулгуурладаг тул id, class, wrapper `div` өөрчлөгдөхөд огт нөлөөлөөгүй —
+энэ бол "урьдчилан сэргийлэлт". Иймд "Урьдчилан сэргийлэлт > эмчилгээ" гэдэгтэй санал нийлж байна: эхнээсээ `getByRole`
+(эсвэл тохиролцсон `data-testid`) бичвэл self-healing хэрэггүй; self-healing-ийг зөвхөн хуучин, эмзэг локатортой тестийг
+шилжүүлэх туслах хэрэгсэл гэж үзнэ. Семантик локатор зөвхөн товчны текст ("Нэвтрэх") эсвэл role өөрчлөгдвөл эвдэрнэ —
+энэ нь хэрэглэгчид харагдах өөрчлөлт тул тест унах нь зөв.

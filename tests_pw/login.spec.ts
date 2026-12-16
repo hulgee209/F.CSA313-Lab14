@@ -14,5 +14,14 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
   await page.locator('#loginBtn').click();
 });
 
-// TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
-// TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+// Ажил 3: AI-2 (Claude Haiku 5.5)-ийн санал болгосон self-healing локатор (prompts/ajil3.md, нэр дэвшигч №1, 92%)
+test(`AI засварласан локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  await page.getByRole('button', { name: 'Нэвтрэх', exact: true }).click();
+});
+
+// Ажил 3: семантик (role + accessible name) локатор — хэрэглэгчийн харж буй зүйлээр хайна
+test(`семантик локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  await page.getByRole('button', { name: 'Нэвтрэх' }).click();
+});

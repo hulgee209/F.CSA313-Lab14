@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ok 1 [chromium] › tests_pw\login.spec.ts:18:5 › AI засварласан локатор — demo-v1.html (380ms)
+
+  1 passed (1.3s)
