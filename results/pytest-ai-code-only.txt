@@ -1,0 +1,38 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\chanariin batalga\lab14\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\chanariin batalga\lab14
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1
+collecting ... collected 28 items
+
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_true[user@example.com] PASSED [  3%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_true[a@b] PASSED [  7%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_true[@] PASSED [ 10%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_true[user@test.com.mn] PASSED [ 14%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_true[user@TEST.COM] PASSED [ 17%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_true[user@test.co] PASSED [ 21%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_true[a@b@c] PASSED [ 25%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_false[] PASSED [ 28%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_false[userexample.com] PASSED [ 32%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_false[plain] PASSED [ 35%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_false[user@test.com] PASSED [ 39%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_false[@test.com] PASSED [ 42%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_non_string_raises[None] PASSED [ 46%]
+tests_ai_code_only/test_validators_code_only.py::test_is_valid_email_non_string_raises[123] PASSED [ 50%]
+tests_ai_code_only/test_validators_code_only.py::test_password_weak[] PASSED [ 53%]
+tests_ai_code_only/test_validators_code_only.py::test_password_weak[a] PASSED [ 57%]
+tests_ai_code_only/test_validators_code_only.py::test_password_weak[abc1234] PASSED [ 60%]
+tests_ai_code_only/test_validators_code_only.py::test_password_weak[1234567] PASSED [ 64%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strong[abcdefg1] PASSED [ 67%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strong[abc 123!] PASSED [ 71%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strong[pw2] PASSED [ 75%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strong[\u043d\u0443\u0443\u0446\u04af\u043312] PASSED [ 78%]
+tests_ai_code_only/test_validators_code_only.py::test_password_medium[abcdefgh] PASSED [ 82%]
+tests_ai_code_only/test_validators_code_only.py::test_password_medium[12345678] PASSED [ 85%]
+tests_ai_code_only/test_validators_code_only.py::test_password_medium[!!!!!!!!] PASSED [ 89%]
+tests_ai_code_only/test_validators_code_only.py::test_password_medium[        ] PASSED [ 92%]
+tests_ai_code_only/test_validators_code_only.py::test_password_non_string_raises[None] PASSED [ 96%]
+tests_ai_code_only/test_validators_code_only.py::test_password_non_string_raises[12345678] PASSED [100%]
+
+============================= 28 passed in 0.07s ==============================
